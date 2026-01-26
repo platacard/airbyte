@@ -1,0 +1,36 @@
+name: PoC pull_request_target execution
+
+on:
+  pull_request_target:
+    types: [opened]
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write   # intentionally mirrors real-world risk
+
+    steps:
+      - name: Checkout PR code (unsafe)
+        uses: actions/checkout@v3
+
+      - name: Prove execution context
+        run: |
+          echo "=== CONTEXT INFO ==="
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Actor: $GITHUB_ACTOR"
+          echo "Event name: $GITHUB_EVENT_NAME"
+          echo "Base repo: ${{ github.event.pull_request.base.repo.full_name }}"
+          echo "Head repo: ${{ github.event.pull_request.head.repo.full_name }}"
+          echo "Base SHA: ${{ github.event.pull_request.base.sha }}"
+          echo "Head SHA: ${{ github.event.pull_request.head.sha }}"
+          echo "PR from fork?: ${{ github.event.pull_request.head.repo.fork }}"
+
+      - name: Prove fork-controlled code is present
+        run: |
+          echo "=== WORKSPACE CONTENT ==="
+          ls -la
+          echo
+          echo "Showing a PR-modified file:"
+          git status
